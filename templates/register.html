@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Registro - ReservaSmart</title>
+	<link rel="icon" type="image/x-icon" href="image.png">
+	<script src="https://cdn.tailwindcss.com"></script>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<script>
+		tailwind.config = {
+			theme: {
+				extend: {
+					colors: {
+						primary: '#1a1a1a',
+						accent: '#d97706',
+						light: '#f9fafb',
+					},
+					fontFamily: {
+						sans: ['Inter', 'sans-serif'],
+					}
+				}
+			}
+		}
+	</script>
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+		
+		* { font-family: 'Inter', sans-serif; }
+		
+		@keyframes fadeInUp {
+			from { 
+				opacity: 0; 
+				transform: translateY(20px); 
+			}
+			to { 
+				opacity: 1; 
+				transform: translateY(0); 
+			}
+		}
+		
+		@keyframes slideInRight {
+			from { 
+				opacity: 0; 
+				transform: translateX(20px); 
+			}
+			to { 
+				opacity: 1; 
+				transform: translateX(0); 
+			}
+		}
+		
+		.stagger-item-1 { animation: fadeInUp 0.6s ease-out; }
+		.stagger-item-2 { animation: fadeInUp 0.6s ease-out 0.1s both; }
+		.stagger-item-3 { animation: fadeInUp 0.6s ease-out 0.2s both; }
+		.stagger-item-4 { animation: fadeInUp 0.6s ease-out 0.3s both; }
+		.stagger-item-5 { animation: fadeInUp 0.6s ease-out 0.4s both; }
+		.stagger-item-6 { animation: fadeInUp 0.6s ease-out 0.5s both; }
+		
+		body {
+			background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+		}
+		
+		.glass-effect {
+			background: rgba(255, 255, 255, 0.95);
+			backdrop-filter: blur(20px);
+			border: 1px solid rgba(0, 0, 0, 0.05);
+		}
+		
+		.input-field {
+			background: #f9fafb;
+			border: 1.5px solid #e5e7eb;
+			transition: all 0.3s ease;
+		}
+		
+		.input-field:focus {
+			outline: none;
+			border-color: #d97706;
+			background: white;
+			box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+		}
+		
+		.btn-primary {
+			background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+			transition: all 0.3s ease;
+			position: relative;
+			overflow: hidden;
+		}
+		
+		.btn-primary:hover:not(:disabled) {
+			transform: translateY(-2px);
+			box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+		}
+		
+		.btn-primary:active:not(:disabled) {
+			transform: translateY(0);
+		}
+		
+		.btn-secondary {
+			color: #d97706;
+			transition: all 0.3s ease;
+		}
+		
+		.btn-secondary:hover {
+			color: #b45309;
+		}
+		
+		.form-label {
+			color: #374151;
+			font-weight: 500;
+			font-size: 0.875rem;
+			letter-spacing: 0.3px;
+		}
+		
+		.progress-step {
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			font-size: 0.75rem;
+			color: #9ca3af;
+		}
+		
+		.progress-step.active {
+			color: #d97706;
+			font-weight: 600;
+		}
+		
+		.logo-animation {
+			animation: fadeInUp 0.8s ease-out;
+		}
+	</style>
+</head>
+<body class="min-h-screen flex items-center justify-center px-4 py-8">
+	
+	<div class="w-full max-w-md">
+		<!-- Header -->
+		<div class="text-center mb-8 stagger-item-1">
+			<div class="inline-flex items-center justify-center w-16 h-16 mb-4 logo-animation">
+				<div class="w-16 h-16 bg-gradient-to-br from-amber-500 to-amber-600 rounded-2xl flex items-center justify-center shadow-lg">
+					<i class="fas fa-user-check text-white text-2xl"></i>
+				</div>
+			</div>
+			<h1 class="text-3xl font-bold text-gray-900 mb-2">Crear Cuenta</h1>
+			<p class="text-gray-500 text-sm tracking-wide">Únete a ReservaSmart y comienza hoy</p>
+		</div>
+
+		<!-- Formulario -->
+		<div class="glass-effect rounded-2xl p-8 shadow-xl stagger-item-2">
+			<form id="registerForm" class="space-y-5">
+				<!-- Nombre Completo -->
+				<div class="stagger-item-3">
+					<label class="form-label mb-2.5 flex items-center">
+						<i class="fas fa-user text-amber-600 mr-2"></i>Nombre Completo
+					</label>
+					<input 
+						type="text" 
+						placeholder="Juan Pérez" 
+						class="w-full px-4 py-3 input-field rounded-lg text-gray-900 placeholder-gray-400 text-sm"
+						required
+					>
+				</div>
+
+				<!-- Email -->
+				<div class="stagger-item-4">
+					<label class="form-label mb-2.5 flex items-center">
+						<i class="fas fa-envelope text-amber-600 mr-2"></i>Correo Electrónico
+					</label>
+					<input 
+						type="email" 
+						placeholder="correo@ejemplo.com" 
+						class="w-full px-4 py-3 input-field rounded-lg text-gray-900 placeholder-gray-400 text-sm"
+						required
+					>
+				</div>
+
+				<!-- Teléfono -->
+				<div class="stagger-item-5">
+					<label class="form-label mb-2.5 flex items-center">
+						<i class="fas fa-phone text-amber-600 mr-2"></i>Teléfono
+					</label>
+					<input 
+						type="tel" 
+						placeholder="+593 9 XXXX XXXX" 
+						class="w-full px-4 py-3 input-field rounded-lg text-gray-900 placeholder-gray-400 text-sm"
+						required
+					>
+				</div>
+
+				<!-- Contraseña -->
+				<div class="stagger-item-6">
+					<label class="form-label mb-2.5 flex items-center">
+						<i class="fas fa-lock text-amber-600 mr-2"></i>Contraseña
+					</label>
+					<input 
+						type="password" 
+						placeholder="••••••••" 
+						class="w-full px-4 py-3 input-field rounded-lg text-gray-900 placeholder-gray-400 text-sm"
+						required
+					>
+					<p class="text-xs text-gray-500 mt-2">Mínimo 8 caracteres recomendados</p>
+				</div>
+
+				<!-- Términos -->
+				<div class="pt-2">
+					<label class="flex items-start cursor-pointer">
+						<input type="checkbox" class="mt-1 mr-2.5 w-4 h-4" required>
+						<span class="text-xs text-gray-600">Acepto los <a href="#" class="text-amber-600 hover:text-amber-700 font-medium">términos y condiciones</a></span>
+					</label>
+				</div>
+
+				<!-- Botón Registrarse -->
+				<button 
+					type="submit" 
+					class="w-full bg-gradient-to-r from-gray-900 to-gray-800 text-white font-semibold py-3 rounded-lg btn-primary mt-7"
+				>
+					<i class="fas fa-user-plus mr-2"></i>Registrarse
+				</button>
+			</form>
+
+			<!-- Link Login -->
+			<div class="mt-6 text-center">
+				<p class="text-sm text-gray-600">
+					¿Ya tienes cuenta? 
+					<a href="../index.html" class="text-amber-600 hover:text-amber-700 font-semibold transition">
+						Inicia sesión aquí
+					</a>
+				</p>
+			</div>
+		</div>
+
+		<!-- Footer -->
+		<div class="text-center mt-8 text-xs text-gray-500">
+			<p>&copy; 2025 ReservaSmart. Todos los derechos reservados.</p>
+		</div>
+	</div>
+
+	<script>
+		document.getElementById('registerForm').addEventListener('submit', function(e) {
+			e.preventDefault();
+			const button = e.target.querySelector('button[type="submit"]');
+			const originalHtml = button.innerHTML;
+			
+			button.disabled = true;
+			button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Registrando...';
+			
+			setTimeout(() => {
+				window.location.href = 'home.html';
+			}, 1500);
+		});
+	</script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - ReservaSmart</title>
+    <link rel="icon" type="image/x-icon" href="image.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a1a1a',
+                        accent: '#d97706',
+                        light: '#f9fafb',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * { font-family: 'Inter', sans-serif; }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        @keyframes slideInRight {
+            from { 
+                opacity: 0; 
+                transform: translateX(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+        }
+        
+        .animate-fadeInUp { 
+            animation: fadeInUp 0.6s ease-out; 
+        }
+        
+        .animate-slideInRight { 
+            animation: slideInRight 0.8s ease-out 0.1s both; 
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .input-field {
+            background: #f9fafb;
+            border: 1.5px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #d97706;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .btn-secondary {
+            border: 1.5px solid #1a1a1a;
+            color: #1a1a1a;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #f3f4f6;
+            transform: translateY(-2px);
+        }
+        
+        .divider {
+            background: linear-gradient(90deg, transparent, #e5e7eb, transparent);
+            height: 1px;
+        }
+        
+        .form-label {
+            color: #374151;
+            font-weight: 500;
+            font-size: 0.875rem;
+            letter-spacing: 0.3px;
+        }
+        
+        .checkbox-custom {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+        }
+        
+        .checkbox-custom:checked {
+            background: #d97706;
+            border-color: #d97706;
+        }
+        
+        .checkbox-custom:checked::after {
+            content: '✓';
+            color: white;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .logo-animation {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center px-4 py-8">
+    
+    <div class="w-full max-w-md">
+        <!-- Header -->
+        <div class="text-center mb-8 animate-fadeInUp">
+            <div class="inline-flex items-center justify-center w-16 h-16 mb-4 logo-animation">
+                <div class="w-16 h-16 bg-gradient-to-br from-amber-500 to-amber-600 rounded-2xl flex items-center justify-center shadow-lg">
+                    <i class="fas fa-utensils text-white text-2xl"></i>
+                </div>
+            </div>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">ReservaSmart</h1>
+            <p class="text-gray-500 text-sm tracking-wide">Gestiona tus reservas con elegancia</p>
+        </div>
+
+        <!-- Formulario -->
+        <div class="glass-effect rounded-2xl p-8 shadow-xl animate-slideInRight">
+            <form id="loginForm" class="space-y-5">
+                <!-- Usuario -->
+                <div>
+                    <label class="form-label mb-2.5 flex items-center">
+                        <i class="fas fa-envelope text-amber-600 mr-2"></i>Correo Electrónico
+                    </label>
+                    <input 
+                        type="email" 
+                        placeholder="correo@ejemplo.com" 
+                        class="w-full px-4 py-3 input-field rounded-lg text-gray-900 placeholder-gray-400 text-sm"
+                        required
+                    >
+                </div>
+
+                <!-- Contraseña -->
+                <div>
+                    <label class="form-label mb-2.5 flex items-center">
+                        <i class="fas fa-lock text-amber-600 mr-2"></i>Contraseña
+                    </label>
+                    <input 
+                        type="password" 
+                        placeholder="••••••••" 
+                        class="w-full px-4 py-3 input-field rounded-lg text-gray-900 placeholder-gray-400 text-sm"
+                        required
+                    >
+                </div>
+
+                <!-- Opciones -->
+                <div class="flex items-center justify-between pt-2">
+                    <label class="flex items-center cursor-pointer">
+                        <input type="checkbox" class="checkbox-custom mr-2.5">
+                        <span class="text-sm text-gray-600">Recuérdame</span>
+                    </label>
+                    <a href="#" class="text-sm text-amber-600 hover:text-amber-700 font-medium transition">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </div>
+
+                <!-- Botón Iniciar Sesión -->
+                <button 
+                    type="submit" 
+                    class="w-full bg-gradient-to-r from-gray-900 to-gray-800 text-white font-semibold py-3 rounded-lg btn-primary mt-6"
+                >
+                    <i class="fas fa-sign-in-alt mr-2"></i>Iniciar Sesión
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="my-6">
+                <div class="divider"></div>
+                <p class="text-center text-xs text-gray-500 mt-6 mb-0">¿No tienes cuenta?</p>
+            </div>
+
+            <!-- Botón Registro -->
+            <a 
+                href="templates/register.html" 
+                class="w-full block text-center btn-secondary py-3 rounded-lg font-semibold transition text-sm"
+            >
+                <i class="fas fa-user-plus mr-2"></i>Crear Nueva Cuenta
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-8 text-xs text-gray-500">
+            <p>&copy; 2025 ReservaSmart. Todos los derechos reservados.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const button = e.target.querySelector('button[type="submit"]');
+            button.disabled = true;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Iniciando sesión...';
+            
+            setTimeout(() => {
+                window.location.href = 'templates/home.html';
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

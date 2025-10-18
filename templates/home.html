@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReservaSmart - Gestión de Reservas</title>
+    <link rel="icon" type="image/x-icon" href="image.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%); }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .animate-fadeInUp { animation: fadeInUp 0.6s ease-out; }
+        .animate-slideInRight { animation: slideInRight 0.8s ease-out 0.1s both; }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .input-field {
+            background: #f9fafb;
+            border: 1.5px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #d97706;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .btn-secondary {
+            border: 1.5px solid #1a1a1a;
+            color: #1a1a1a;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #f3f4f6;
+            transform: translateY(-2px);
+        }
+        
+        .divider {
+            background: linear-gradient(90deg, transparent, #e5e7eb, transparent);
+            height: 1px;
+        }
+        
+        .form-label {
+            color: #374151;
+            font-weight: 500;
+            font-size: 0.875rem;
+            letter-spacing: 0.3px;
+        }
+        
+        .checkbox-custom {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+        }
+        
+        .checkbox-custom:checked {
+            background: #d97706;
+            border-color: #d97706;
+        }
+        
+        .card-modern {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-modern:hover {
+            border-color: #d1d5db;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+        
+        .nav-underline {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d97706;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-underline:hover::after {
+            width: 100%;
+        }
+        
+        .stat-box {
+            padding: 24px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #d97706;
+            margin: 8px 0;
+        }
+        
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.1), rgba(217, 119, 6, 0.05));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #d97706;
+            margin-bottom: 16px;
+        }
+        
+        .seccion { display: none; }
+        .seccion.active { display: block; animation: fadeInUp 0.4s ease; }
+        
+        .badge-status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge-confirmed { background: #dbeafe; color: #1e40af; }
+        .badge-pending { background: #fef3c7; color: #9a3412; }
+        
+        .table-row {
+            border-bottom: 1px solid #e5e7eb;
+            transition: background 0.2s ease;
+        }
+        
+        .table-row:hover {
+            background: #f9fafb;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navegación -->
+    <nav class="fixed top-0 w-full glass-effect border-b border-gray-200 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="mostrarSeccion('inicio')">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center">
+                        <i class="fas fa-utensils text-white text-sm"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-900">ReservaSmart</span>
+                </div>
+                <div class="hidden md:flex gap-8">
+                    <button onclick="mostrarSeccion('inicio')" class="nav-underline text-gray-700 hover:text-amber-600 font-medium text-sm">Inicio</button>
+                    <button onclick="mostrarSeccion('reservas')" class="nav-underline text-gray-700 hover:text-amber-600 font-medium text-sm">Reservas</button>
+                    <button onclick="mostrarSeccion('admin')" class="nav-underline text-gray-700 hover:text-amber-600 font-medium text-sm">Panel</button>
+                    <button onclick="mostrarSeccion('perfil')" class="nav-underline text-gray-700 hover:text-amber-600 font-medium text-sm">Perfil</button>
+                </div>
+                <a href="../index.html"><button class="btn-primary text-white text-sm px-6 py-2 rounded-lg font-semibold">Iniciar Sesión</button></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección Inicio -->
+    <section id="inicio" class="seccion active">
+        <div class="pt-24 pb-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="text-center max-w-3xl mx-auto mb-20">
+                    <div class="inline-flex items-center justify-center w-16 h-16 mb-4 animate-fadeInUp">
+                        <div class="w-16 h-16 bg-gradient-to-br from-amber-500 to-amber-600 rounded-2xl flex items-center justify-center shadow-lg">
+                            <i class="fas fa-utensils text-white text-2xl"></i>
+                        </div>
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight animate-fadeInUp">
+                        Gestiona tus reservas con elegancia
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed animate-fadeInUp">
+                        La plataforma moderna para restaurantes que buscan ofrecer la mejor experiencia
+                    </p>
+                    <button onclick="mostrarSeccion('reservas')" class="btn-primary text-white text-base px-8 py-3 rounded-lg font-semibold inline-block animate-fadeInUp">
+                        <i class="fas fa-calendar-check mr-2"></i>Hacer una Reserva
+                    </button>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8 mt-24">
+                    <div class="card-modern p-8 animate-slideInRight" style="animation-delay: 0s;">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Reservas Instantáneas</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Confirma tu reserva en segundos</p>
+                    </div>
+                    <div class="card-modern p-8 animate-slideInRight" style="animation-delay: 0.1s;">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Panel Inteligente</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Visualiza disponibilidad en tiempo real</p>
+                    </div>
+                    <div class="card-modern p-8 animate-slideInRight" style="animation-delay: 0.2s;">
+                        <div class="feature-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Notificaciones Smart</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Recibe recordatorios automáticos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Reservas -->
+    <section id="reservas" class="seccion">
+        <div class="pt-24 pb-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12">
+                    <h2 class="text-4xl font-bold text-gray-900 mb-3">Nueva Reserva</h2>
+                    <p class="text-gray-600">Elige el restaurante, la fecha y hora que prefieras</p>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Formulario Principal -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white border border-gray-200 rounded-2xl p-8">
+                            <div class="mb-8">
+                                <h3 class="text-2xl font-bold text-gray-900">Completa tus datos</h3>
+                                <div class="h-1 w-12 bg-gradient-to-r from-amber-600 to-amber-500 rounded-full mt-3"></div>
+                            </div>
+
+                            <form id="formReserva" onsubmit="crearReserva(event)" class="space-y-6">
+                                <!-- Restaurante -->
+                                <div class="group">
+                                    <label class="form-label mb-2.5 flex items-center">
+                                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center mr-2">
+                                            <i class="fas fa-store text-amber-600 text-sm"></i>
+                                        </div>
+                                        <span>Restaurante</span>
+                                    </label>
+                                    <select required class="w-full px-4 py-3 input-field rounded-lg text-gray-900 text-sm">
+                                        <option value="">Selecciona un restaurante</option>
+                                        <option value="1">La Hacienda Gourmet</option>
+                                        <option value="2">Casa del Mar</option>
+                                        <option value="3">El Sabor del Barrio</option>
+                                    </select>
+                                </div>
+
+                                <!-- Fecha y Hora -->
+                                <div class="grid sm:grid-cols-2 gap-6">
+                                    <div class="group">
+                                        <label class="form-label mb-2.5 flex items-center">
+                                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center mr-2">
+                                                <i class="fas fa-calendar text-amber-600 text-sm"></i>
+                                            </div>
+                                            <span>Fecha</span>
+                                        </label>
+                                        <input type="date" required class="w-full px-4 py-3 input-field rounded-lg text-gray-900 text-sm">
+                                    </div>
+                                    <div class="group">
+                                        <label class="form-label mb-2.5 flex items-center">
+                                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center mr-2">
+                                                <i class="fas fa-clock text-amber-600 text-sm"></i>
+                                            </div>
+                                            <span>Hora</span>
+                                        </label>
+                                        <input type="time" required class="w-full px-4 py-3 input-field rounded-lg text-gray-900 text-sm">
+                                    </div>
+                                </div>
+
+                                <!-- Número de Personas -->
+                                <div class="group">
+                                    <label class="form-label mb-2.5 flex items-center">
+                                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center mr-2">
+                                            <i class="fas fa-users text-amber-600 text-sm"></i>
+                                        </div>
+                                        <span>Número de Personas</span>
+                                    </label>
+                                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                        <button type="button" class="p-3 rounded-lg border-2 border-gray-200 text-gray-700 font-medium hover:border-amber-600 hover:bg-amber-50 transition">1</button>
+                                        <button type="button" class="p-3 rounded-lg border-2 border-gray-200 text-gray-700 font-medium hover:border-amber-600 hover:bg-amber-50 transition">2</button>
+                                        <button type="button" class="p-3 rounded-lg border-2 border-gray-200 text-gray-700 font-medium hover:border-amber-600 hover:bg-amber-50 transition">3</button>
+                                        <button type="button" class="p-3 rounded-lg border-2 border-gray-200 text-gray-700 font-medium hover:border-amber-600 hover:bg-amber-50 transition">4</button>
+                                        <button type="button" class="p-3 rounded-lg border-2 border-gray-200 text-gray-700 font-medium hover:border-amber-600 hover:bg-amber-50 transition">5</button>
+                                        <button type="button" class="p-3 rounded-lg border-2 border-gray-200 text-gray-700 font-medium hover:border-amber-600 hover:bg-amber-50 transition">6+</button>
+                                    </div>
+                                    <input type="hidden" required value="">
+                                </div>
+
+                                <!-- Nombre y Teléfono -->
+                                <div class="grid sm:grid-cols-2 gap-6">
+                                    <div class="group">
+                                        <label class="form-label mb-2.5 flex items-center">
+                                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center mr-2">
+                                                <i class="fas fa-user text-amber-600 text-sm"></i>
+                                            </div>
+                                            <span>Nombre Completo</span>
+                                        </label>
+                                        <input type="text" required placeholder="Juan Pérez" class="w-full px-4 py-3 input-field rounded-lg text-gray-900 placeholder-gray-400 text-sm">
+                                    </div>
+                                    <div class="group">
+                                        <label class="form-label mb-2.5 flex items-center">
+                                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center mr-2">
+                                                <i class="fas fa-phone text-amber-600 text-sm"></i>
+                                            </div>
+                                            <span>Teléfono</span>
+                                        </label>
+                                        <input type="tel" required placeholder="+593 9 1234 5678" class="w-full px-4 py-3 input-field rounded-lg text-gray-900 placeholder-gray-400 text-sm">
+                                    </div>
+                                </div>
+
+                                <!-- Notas -->
+                                <div class="group">
+                                    <label class="form-label mb-2.5 flex items-center">
+                                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center mr-2">
+                                            <i class="fas fa-note-sticky text-amber-600 text-sm"></i>
+                                        </div>
+                                        <span>Notas (Opcional)</span>
+                                    </label>
+                                    <textarea placeholder="Alergias, preferencias especiales, ocasión especial..." rows="3" class="w-full px-4 py-3 input-field rounded-lg text-gray-900 placeholder-gray-400 text-sm resize-none"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full btn-primary text-white py-3 rounded-lg font-semibold mt-8 text-base">
+                                    <i class="fas fa-check mr-2"></i>Confirmar Reserva
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Panel Lateral - Disponibilidad -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white border border-gray-200 rounded-2xl p-8 top-24" style="animation-delay: 0.1s;">
+                            <div class="mb-8">
+                                <h3 class="text-xl font-bold text-gray-900">Disponibilidad</h3>
+                                <p class="text-sm text-gray-600 mt-2">Mesas disponibles hoy</p>
+                            </div>
+
+                            <!-- Cards de Estado -->
+                            <div class="space-y-3 mb-8">
+                                <div class="p-4 rounded-xl bg-gradient-to-br from-green-50 to-emerald-50 border border-green-200 hover:shadow-md transition">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-xs font-bold text-green-700 uppercase tracking-wide">Disponibles</p>
+                                            <p class="text-2xl font-bold text-green-900 mt-2">12</p>
+                                        </div>
+                                        <i class="fas fa-check-circle text-3xl text-green-500 opacity-20"></i>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-gradient-to-br from-yellow-50 to-amber-50 border border-yellow-200 hover:shadow-md transition">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-xs font-bold text-yellow-700 uppercase tracking-wide">Reservadas</p>
+                                            <p class="text-2xl font-bold text-yellow-900 mt-2">5</p>
+                                        </div>
+                                        <i class="fas fa-calendar-check text-3xl text-yellow-500 opacity-20"></i>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-gradient-to-br from-red-50 to-pink-50 border border-red-200 hover:shadow-md transition">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-xs font-bold text-red-700 uppercase tracking-wide">Ocupadas</p>
+                                            <p class="text-2xl font-bold text-red-900 mt-2">3</p>
+                                        </div>
+                                        <i class="fas fa-users text-3xl text-red-500 opacity-20"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Horarios -->
+                            <div class="border-t border-gray-200 pt-6">
+                                <p class="text-xs font-bold text-gray-700 uppercase tracking-wide mb-4">Horarios disponibles</p>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button class="p-3 rounded-lg bg-amber-50 text-amber-700 text-sm font-semibold border border-amber-200 hover:bg-amber-100 hover:border-amber-400 transition" onclick="seleccionarHora(this)">11:00</button>
+                                    <button class="p-3 rounded-lg bg-amber-50 text-amber-700 text-sm font-semibold border border-amber-200 hover:bg-amber-100 hover:border-amber-400 transition" onclick="seleccionarHora(this)">11:30</button>
+                                    <button class="p-3 rounded-lg bg-amber-50 text-amber-700 text-sm font-semibold border border-amber-200 hover:bg-amber-100 hover:border-amber-400 transition" onclick="seleccionarHora(this)">12:00</button>
+                                    <button class="p-3 rounded-lg bg-gray-100 text-gray-400 text-sm font-semibold border border-gray-200 cursor-not-allowed" disabled>12:30</button>
+                                    <button class="p-3 rounded-lg bg-amber-50 text-amber-700 text-sm font-semibold border border-amber-200 hover:bg-amber-100 hover:border-amber-400 transition" onclick="seleccionarHora(this)">13:00</button>
+                                    <button class="p-3 rounded-lg bg-amber-50 text-amber-700 text-sm font-semibold border border-amber-200 hover:bg-amber-100 hover:border-amber-400 transition" onclick="seleccionarHora(this)">13:30</button>
+                                </div>
+                            </div>
+
+                            <!-- Info -->
+                            <div class="mt-6 p-4 rounded-lg bg-blue-50 border border-blue-200">
+                                <p class="text-xs text-blue-700"><i class="fas fa-info-circle mr-2"></i><strong>Tip:</strong> Reserva con anticipación para mejores horarios</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Admin -->
+    <section id="admin" class="seccion">
+        <div class="pt-24 pb-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-gray-900 mb-10">Panel de Administración</h2>
+
+                <div class="grid md:grid-cols-4 gap-6 mb-8">
+                    <div class="stat-box">
+                        <p class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Reservas Hoy</p>
+                        <div class="stat-number">23</div>
+                        <p class="text-xs text-gray-500">↑ 12% vs ayer</p>
+                    </div>
+                    <div class="stat-box">
+                        <p class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Mesas Ocupadas</p>
+                        <div class="stat-number">12</div>
+                        <p class="text-xs text-gray-500">52% ocupación</p>
+                    </div>
+                    <div class="stat-box">
+                        <p class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Cancelaciones</p>
+                        <div class="stat-number">2</div>
+                        <p class="text-xs text-gray-500">8.7% del total</p>
+                    </div>
+                    <div class="stat-box">
+                        <p class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Ingreso Estimado</p>
+                        <div class="stat-number text-green-600">$2,450</div>
+                        <p class="text-xs text-gray-500">En el día</p>
+                    </div>
+                </div>
+
+                <div class="card-modern p-8 mb-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-semibold text-gray-900">Reservas del Día</h3>
+                        <select class="input-field px-4 py-2 rounded-lg text-sm">
+                            <option>Todas</option>
+                            <option>Confirmadas</option>
+                            <option>Pendientes</option>
+                        </select>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b border-gray-200">
+                                    <th class="text-left py-3 px-4 font-semibold text-gray-900">Hora</th>
+                                    <th class="text-left py-3 px-4 font-semibold text-gray-900">Cliente</th>
+                                    <th class="text-left py-3 px-4 font-semibold text-gray-900">Personas</th>
+                                    <th class="text-left py-3 px-4 font-semibold text-gray-900">Mesa</th>
+                                    <th class="text-left py-3 px-4 font-semibold text-gray-900">Estado</th>
+                                    <th class="text-left py-3 px-4 font-semibold text-gray-900">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="table-row">
+                                    <td class="py-3 px-4">12:00</td>
+                                    <td class="py-3 px-4 font-medium text-gray-900">Juan Pérez</td>
+                                    <td class="py-3 px-4">4</td>
+                                    <td class="py-3 px-4">Mesa 5</td>
+                                    <td class="py-3 px-4"><span class="badge-status badge-confirmed">Confirmada</span></td>
+                                    <td class="py-3 px-4 flex gap-3">
+                                        <button class="text-gray-600 hover:text-amber-600 transition"><i class="fas fa-edit"></i></button>
+                                        <button class="text-gray-600 hover:text-red-600 transition"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="table-row">
+                                    <td class="py-3 px-4">13:30</td>
+                                    <td class="py-3 px-4 font-medium text-gray-900">María García</td>
+                                    <td class="py-3 px-4">2</td>
+                                    <td class="py-3 px-4">Mesa 3</td>
+                                    <td class="py-3 px-4"><span class="badge-status badge-pending">Pendiente</span></td>
+                                    <td class="py-3 px-4 flex gap-3">
+                                        <button class="text-gray-600 hover:text-amber-600 transition"><i class="fas fa-edit"></i></button>
+                                        <button class="text-gray-600 hover:text-red-600 transition"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <div class="card-modern p-8">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-6">Gestión de Mesas</h3>
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="p-4 rounded-lg bg-green-50 border border-green-200 text-center cursor-pointer hover:bg-green-100 transition">
+                                <i class="fas fa-chair text-2xl text-green-600 mb-2"></i>
+                                <p class="font-medium text-gray-900 text-sm">Mesa 1</p>
+                                <p class="text-xs text-green-700 mt-1">Disponible</p>
+                            </div>
+                            <div class="p-4 rounded-lg bg-red-50 border border-red-200 text-center cursor-pointer hover:bg-red-100 transition">
+                                <i class="fas fa-chair text-2xl text-red-600 mb-2"></i>
+                                <p class="font-medium text-gray-900 text-sm">Mesa 2</p>
+                                <p class="text-xs text-red-700 mt-1">Ocupada</p>
+                            </div>
+                            <div class="p-4 rounded-lg bg-yellow-50 border border-yellow-200 text-center cursor-pointer hover:bg-yellow-100 transition">
+                                <i class="fas fa-chair text-2xl text-yellow-600 mb-2"></i>
+                                <p class="font-medium text-gray-900 text-sm">Mesa 3</p>
+                                <p class="text-xs text-yellow-700 mt-1">Reservada</p>
+                            </div>
+                            <div class="p-4 rounded-lg bg-green-50 border border-green-200 text-center cursor-pointer hover:bg-green-100 transition">
+                                <i class="fas fa-chair text-2xl text-green-600 mb-2"></i>
+                                <p class="font-medium text-gray-900 text-sm">Mesa 4</p>
+                                <p class="text-xs text-green-700 mt-1">Disponible</p>
+                            </div>
+                            <div class="p-4 rounded-lg bg-green-50 border border-green-200 text-center cursor-pointer hover:bg-green-100 transition">
+                                <i class="fas fa-chair text-2xl text-green-600 mb-2"></i>
+                                <p class="font-medium text-gray-900 text-sm">Mesa 5</p>
+                                <p class="text-xs text-green-700 mt-1">Disponible</p>
+                            </div>
+                            <div class="p-4 rounded-lg bg-red-50 border border-red-200 text-center cursor-pointer hover:bg-red-100 transition">
+                                <i class="fas fa-chair text-2xl text-red-600 mb-2"></i>
+                                <p class="font-medium text-gray-900 text-sm">Mesa 6</p>
+                                <p class="text-xs text-red-700 mt-1">Ocupada</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-modern p-8">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-6">Notificaciones</h3>
+                        <div class="space-y-3 max-h-80 overflow-y-auto">
+                            <div class="p-4 rounded-lg bg-blue-50 border-l-4 border-blue-600">
+                                <p class="font-semibold text-sm text-blue-900">Nueva Reserva</p>
+                                <p class="text-xs text-gray-700 mt-1">Juan Pérez reservó para 4 personas</p>
+                                <p class="text-xs text-gray-500 mt-2">Hace 5 min</p>
+                            </div>
+                            <div class="p-4 rounded-lg bg-yellow-50 border-l-4 border-yellow-600">
+                                <p class="font-semibold text-sm text-yellow-900">Reserva Cancelada</p>
+                                <p class="text-xs text-gray-700 mt-1">María García canceló su reserva</p>
+                                <p class="text-xs text-gray-500 mt-2">Hace 15 min</p>
+                            </div>
+                            <div class="p-4 rounded-lg bg-green-50 border-l-4 border-green-600">
+                                <p class="font-semibold text-sm text-green-900">Modificación</p>
+                                <p class="text-xs text-gray-700 mt-1">Carlos López cambió hora a 15:30</p>
+                                <p class="text-xs text-gray-500 mt-2">Hace 30 min</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Perfil -->
+    <section id="perfil" class="seccion">
+        <div class="pt-24 pb-12">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12">
+                    <h2 class="text-4xl font-bold text-gray-900 mb-3">Mi Perfil</h2>
+                    <p class="text-gray-600">Administra tu cuenta y visualiza tu historial de reservas</p>
+                </div>
+
+                <!-- Perfil Header con Avatar -->
+                <div class="glass-effect rounded-2xl p-8 mb-8">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-8 pb-8 border-b border-gray-200">
+                        <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-user text-white text-4xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-900">Juan Pérez González</h3>
+                            <p class="text-gray-600 mt-1">juan@email.com</p>
+                            <div class="flex gap-4 mt-4">
+                                <div class="text-center">
+                                    <p class="text-2xl font-bold text-amber-600">12</p>
+                                    <p class="text-xs text-gray-600">Reservas</p>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-2xl font-bold text-amber-600">8</p>
+                                    <p class="text-xs text-gray-600">Completadas</p>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-2xl font-bold text-amber-600">3</p>
+                                    <p class="text-xs text-gray-600">Próximas</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary text-white px-6 py-2 rounded-lg font-semibold whitespace-nowrap">
+                            <i class="fas fa-edit mr-2"></i>Editar Perfil
+                        </button>
+                    </div>
+
+                    <!-- Información Personal -->
+                    <div id="infoPersonal" class="grid sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="form-label mb-2.5 flex items-center">
+                                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center mr-2">
+                                    <i class="fas fa-user text-amber-600 text-sm"></i>
+                                </div>
+                                <span>Nombre Completo</span>
+                            </label>
+                            <p class="text-gray-900 font-medium">Juan Pérez González</p>
+                        </div>
+                        <div>
+                            <label class="form-label mb-2.5 flex items-center">
+                                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center mr-2">
+                                    <i class="fas fa-envelope text-amber-600 text-sm"></i>
+                                </div>
+                                <span>Correo Electrónico</span>
+                            </label>
+                            <p class="text-gray-900 font-medium">juan@email.com</p>
+                        </div>
+                        <div>
+                            <label class="form-label mb-2.5 flex items-center">
+                                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center mr-2">
+                                    <i class="fas fa-phone text-amber-600 text-sm"></i>
+                                </div>
+                                <span>Teléfono</span>
+                            </label>
+                            <p class="text-gray-900 font-medium">+593 9 9876 5432</p>
+                        </div>
+                        <div>
+                            <label class="form-label mb-2.5 flex items-center">
+                                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center mr-2">
+                                    <i class="fas fa-calendar text-amber-600 text-sm"></i>
+                                </div>
+                                <span>Miembro desde</span>
+                            </label>
+                            <p class="text-gray-900 font-medium">Marzo 2024</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mis Reservas Próximas -->
+                <div class="mb-8">
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold text-gray-900">Próximas Reservas</h3>
+                        <div class="h-1 w-12 bg-gradient-to-r from-amber-600 to-amber-500 rounded-full mt-3"></div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Reserva Activa 1 -->
+                        <div class="glass-effect rounded-2xl p-6 border-l-4 border-amber-600 hover:shadow-lg transition">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center">
+                                            <i class="fas fa-utensils text-amber-600"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-gray-900 text-lg">La Hacienda Gourmet</p>
+                                            <p class="text-xs text-gray-600">Restaurante Gourmet</p>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-6 mt-4">
+                                        <div>
+                                            <p class="text-xs text-gray-600 uppercase font-semibold">Fecha</p>
+                                            <p class="font-semibold text-gray-900 mt-1">15 Oct 2025</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-600 uppercase font-semibold">Hora</p>
+                                            <p class="font-semibold text-gray-900 mt-1">20:30</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-600 uppercase font-semibold">Personas</p>
+                                            <p class="font-semibold text-gray-900 mt-1">4 personas</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-2 w-full sm:w-auto">
+                                    <span class="badge-status badge-confirmed text-center">Confirmada</span>
+                                    <button class="px-4 py-2 rounded-lg border border-amber-200 text-amber-600 hover:bg-amber-50 transition font-medium text-sm">
+                                        <i class="fas fa-edit mr-2"></i>Modificar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reserva Activa 2 -->
+                        <div class="glass-effect rounded-2xl p-6 border-l-4 border-yellow-500 hover:shadow-lg transition">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center">
+                                            <i class="fas fa-fish text-blue-600"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-gray-900 text-lg">Casa del Mar</p>
+                                            <p class="text-xs text-gray-600">Mariscos y Pescados Frescos</p>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-6 mt-4">
+                                        <div>
+                                            <p class="text-xs text-gray-600 uppercase font-semibold">Fecha</p>
+                                            <p class="font-semibold text-gray-900 mt-1">22 Oct 2025</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-600 uppercase font-semibold">Hora</p>
+                                            <p class="font-semibold text-gray-900 mt-1">19:00</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-600 uppercase font-semibold">Personas</p>
+                                            <p class="font-semibold text-gray-900 mt-1">2 personas</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-2 w-full sm:w-auto">
+                                    <span class="badge-status badge-pending text-center">Pendiente</span>
+                                    <button class="px-4 py-2 rounded-lg border border-amber-200 text-amber-600 hover:bg-amber-50 transition font-medium text-sm">
+                                        <i class="fas fa-edit mr-2"></i>Modificar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historial de Reservas -->
+                <div>
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold text-gray-900">Historial de Reservas</h3>
+                        <div class="h-1 w-12 bg-gradient-to-r from-amber-600 to-amber-500 rounded-full mt-3"></div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Reserva Completada 1 -->
+                        <div class="glass-effect rounded-2xl p-6 opacity-75 hover:opacity-100 transition">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-green-100 to-green-50 flex items-center justify-center">
+                                            <i class="fas fa-check-circle text-green-600"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-gray-900 text-lg">El Sabor del Barrio</p>
+                                            <p class="text-xs text-gray-600">Comida Típica Ecuatoriana</p>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-6 mt-4">
+                                        <div>
+                                            <p class="text-xs text-gray-600 uppercase font-semibold">Fecha</p>
+                                            <p class="font-semibold text-gray-900 mt-1">05 Oct 2025</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-600 uppercase font-semibold">Hora</p>
+                                            <p class="font-semibold text-gray-900 mt-1">18:00</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-600 uppercase font-semibold">Personas</p>
+                                            <p class="font-semibold text-gray-900 mt-1">6 personas</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="badge-status" style="background: #dbeafe; color: #1e40af;">Completada</span>
+                            </div>
+                        </div>
+
+                        <!-- Reserva Completada 2 -->
+                        <div class="glass-effect rounded-2xl p-6 opacity-75 hover:opacity-100 transition">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-green-100 to-green-50 flex items-center justify-center">
+                                            <i class="fas fa-check-circle text-green-600"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-gray-900 text-lg">La Hacienda Gourmet</p>
+                                            <p class="text-xs text-gray-600">Restaurante Gourmet</p>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-6 mt-4">
+                                        <div>
+                                            <p class="text-xs text-gray-600 uppercase font-semibold">Fecha</p>
+                                            <p class="font-semibold text-gray-900 mt-1">28 Sep 2025</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-600 uppercase font-semibold">Hora</p>
+                                            <p class="font-semibold text-gray-900 mt-1">20:00</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-gray-600 uppercase font-semibold">Personas</p>
+                                            <p class="font-semibold text-gray-900 mt-1">3 personas</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="badge-status" style="background: #dbeafe; color: #1e40af;">Completada</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Confirmación -->
+    <div id="modalConfirmacion" class="hidden fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 px-4">
+        <div class="glass-effect rounded-2xl p-8 max-w-md w-full shadow-xl animate-slideInRight">
+            <div class="text-center">
+                <div class="w-16 h-16 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-check-circle text-3xl text-green-600"></i>
+                </div>
+                <h3 class="text-2xl font-semibold text-gray-900 mb-2">¡Reserva Confirmada!</h3>
+                <p class="text-sm text-gray-600 mb-6">Tu reserva ha sido registrada exitosamente. Pronto recibirás un email de confirmación.</p>
+                <div class="bg-gray-50 p-4 rounded-lg mb-6 text-left border border-gray-200">
+                    <p class="font-semibold text-gray-900 text-sm">Detalles de tu reserva:</p>
+                    <p class="text-xs text-gray-600 mt-3">📅 <span id="resumenFecha">15 Oct 2025</span></p>
+                    <p class="text-xs text-gray-600 mt-2">👥 <span id="resumenPersonas">4</span> personas</p>
+                    <p class="text-xs text-gray-600 mt-2">🔖 Código: <span id="resumenCodigo" class="font-semibold text-amber-600">RES-2025-0047</span></p>
+                </div>
+                <button onclick="cerrarModal()" class="btn-primary w-full text-white font-semibold py-3 rounded-lg">
+                    <i class="fas fa-check mr-2"></i>Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let seccionActual = 'inicio';
+
+        function mostrarSeccion(seccion) {
+            const secciones = document.querySelectorAll('.seccion');
+            secciones.forEach(s => s.classList.remove('active'));
+
+            const elemento = document.getElementById(seccion);
+            if (elemento) {
+                elemento.classList.add('active');
+                seccionActual = seccion;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function crearReserva(event) {
+            event.preventDefault();
+            document.getElementById('resumenFecha').textContent = '15 Oct 2025';
+            document.getElementById('resumenPersonas').textContent = '4';
+            document.getElementById('modalConfirmacion').classList.remove('hidden');
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalConfirmacion').classList.add('hidden');
+            mostrarSeccion('inicio');
+        }
+
+        // Animación al cargar
+        window.addEventListener('load', () => {
+            const cards = document.querySelectorAll('.card-modern');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 50);
+            });
+        });
+    </script>
+</body>
+</html>
